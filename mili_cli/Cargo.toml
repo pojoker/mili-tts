@@ -1,0 +1,15 @@
+[package]
+name = "mili_cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+zh_frontend = { path = "../zh_frontend", features = ["neural-yomi"] }
+chibi-core = { git = "https://github.com/kevinzhow/chibi_tts_flutter.git", rev = "025bf301ebbef8c6393328d8d6e7eb2060763461" }
+chibi-tts = { git = "https://github.com/kevinzhow/chibi_tts_flutter.git", rev = "025bf301ebbef8c6393328d8d6e7eb2060763461" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
